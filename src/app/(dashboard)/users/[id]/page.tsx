@@ -9,6 +9,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { RecentActivity } from '@/components/dashboard/recent-activity';
+import { format } from 'date-fns';
 
 const statusStyles: Record<string, string> = {
   Active: 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-400 border-green-200/80 dark:border-green-800/60',
@@ -64,7 +65,7 @@ export default function UserDetailsPage({ params }: { params: { id: string } }) 
                         </div>
                         <div>
                             <p className="font-medium">Member Since</p>
-                            <p className="text-muted-foreground">{new Date(user.createdAt).toLocaleDateString()}</p>
+                            <p className="text-muted-foreground">{format(new Date(user.createdAt), 'dd/MM/yyyy')}</p>
                         </div>
                     </div>
                 </CardContent>

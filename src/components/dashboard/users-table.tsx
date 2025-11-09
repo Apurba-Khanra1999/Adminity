@@ -36,6 +36,7 @@ import { Input } from '../ui/input';
 import { Label } from '../ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { PageHeader } from './page-header';
+import { format } from 'date-fns';
 
 type Status = 'Active' | 'Inactive' | 'Pending';
 
@@ -138,7 +139,7 @@ export function UsersTable({ users: initialUsers, roles }: UsersTableProps) {
                   <Badge className={statusStyles[user.status]}>{user.status}</Badge>
                 </TableCell>
                 <TableCell>
-                    {new Date(user.createdAt).toLocaleDateString()}
+                    {format(new Date(user.createdAt), 'dd/MM/yyyy')}
                 </TableCell>
                 <TableCell className="text-right">
                   <DropdownMenu>
