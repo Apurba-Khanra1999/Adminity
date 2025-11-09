@@ -17,6 +17,10 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuPortal,
 } from '@/components/ui/dropdown-menu';
 import {
   Sheet,
@@ -89,9 +93,9 @@ export function UsersTable({ users: initialUsers, roles }: UsersTableProps) {
     setSelectedUser(null);
   }
 
-  const handleToggleActivateUser = (userId: string) => {
-    setUsers(users.map(u => u.id === userId ? { ...u, status: u.status === 'Active' ? 'Inactive' : 'Active' } : u));
-  }
+  const handleSetStatus = (userId: string, status: Status) => {
+    setUsers(users.map(u => u.id === userId ? { ...u, status } : u));
+  };
 
   return (
     <div className="space-y-6">
@@ -155,9 +159,22 @@ export function UsersTable({ users: initialUsers, roles }: UsersTableProps) {
                         <Link href={`/users/${user.id}`}>View Details</Link>
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem onClick={() => handleToggleActivateUser(user.id)}>
-                        {user.status === 'Active' ? 'Deactivate' : 'Activate'}
-                      </DropdownMenuItem>
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger>Change Status</DropdownMenuSubTrigger>
+                        <DropdownMenuPortal>
+                            <DropdownMenuSubContent>
+                                <DropdownMenuItem onSelect={() => handleSetStatus(user.id, 'Active')} disabled={user.status === 'Active'}>
+                                    Set to Active
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onSelect={() => handleSetStatus(user.id, 'Inactive')} disabled={user.status === 'Inactive'}>
+                                    Set to Inactive
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onSelect={() => handleSetStatus(user.id, 'Pending')} disabled={user.status === 'Pending'}>
+                                    Set to Pending
+                                </DropdownMenuItem>
+                            </DropdownMenuSubContent>
+                        </DropdownMenuPortal>
+                      </DropdownMenuSub>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>
