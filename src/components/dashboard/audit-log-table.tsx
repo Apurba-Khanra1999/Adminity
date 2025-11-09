@@ -26,7 +26,7 @@ export function AuditLogTable({ logs: initialLogs }: AuditLogTableProps) {
     log.userName.toLowerCase().includes(filter.toLowerCase()) ||
     log.action.toLowerCase().includes(filter.toLowerCase()) ||
     log.details.toLowerCase().includes(filter.toLowerCase())
-  );
+  ).sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
 
   return (
     <div className="space-y-6">
@@ -54,7 +54,7 @@ export function AuditLogTable({ logs: initialLogs }: AuditLogTableProps) {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filteredLogs.map((log) => (
+            {filteredLogs.length > 0 ? filteredLogs.map((log) => (
               <TableRow key={log.id}>
                 <TableCell className="font-medium">
                   <div className="flex items-center gap-3">
@@ -74,7 +74,13 @@ export function AuditLogTable({ logs: initialLogs }: AuditLogTableProps) {
                   </div>
                 </TableCell>
               </TableRow>
-            ))}
+            )) : (
+                <TableRow>
+                    <TableCell colSpan={4} className="h-24 text-center">
+                        No logs found.
+                    </TableCell>
+                </TableRow>
+            )}
           </TableBody>
         </Table>
       </div>
