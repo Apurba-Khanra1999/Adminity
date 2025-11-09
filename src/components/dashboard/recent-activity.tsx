@@ -6,18 +6,29 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { auditLogs } from '@/lib/data';
+import { auditLogs as allAuditLogs } from '@/lib/data';
 import { formatDistanceToNow } from 'date-fns';
+import { AuditLog } from '@/lib/types';
 
-export function RecentActivity() {
+interface RecentActivityProps {
+  logs?: AuditLog[];
+  title?: string;
+  description?: string;
+}
+
+export function RecentActivity({ 
+  logs = allAuditLogs, 
+  title = "Recent Activity", 
+  description = "A log of the most recent changes." 
+}: RecentActivityProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-headline">Recent Activity</CardTitle>
-        <CardDescription>A log of the most recent changes.</CardDescription>
+        <CardTitle className="font-headline">{title}</CardTitle>
+        <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        {auditLogs.map((log) => (
+        {logs.length > 0 ? logs.map((log) => (
           <div key={log.id} className="flex items-center gap-4">
             <Avatar className="h-9 w-9">
               <AvatarImage src={log.userAvatar} alt={log.userName} data-ai-hint="person face" />
@@ -35,7 +46,9 @@ export function RecentActivity() {
               {formatDistanceToNow(new Date(log.timestamp), { addSuffix: true })}
             </div>
           </div>
-        ))}
+        )) : (
+          <p className="text-sm text-muted-foreground">No recent activity to display.</p>
+        )}
       </CardContent>
     </Card>
   );

@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import Link from 'next/link';
 import {
   Table,
   TableBody,
@@ -73,7 +74,7 @@ export function UsersTable({ users: initialUsers, roles }: UsersTableProps) {
       email: formData.get('email') as string,
       role: formData.get('role') as string,
       status: selectedUser ? selectedUser.status : 'Pending',
-      avatar: selectedUser ? selectedUser.avatar : 'https://picsum.photos/seed/new/40/40',
+      avatar: selectedUser ? selectedUser.avatar : `https://picsum.photos/seed/${Date.now()}/40/40`,
       createdAt: selectedUser ? selectedUser.createdAt : new Date().toISOString(),
     } as User;
 
@@ -85,6 +86,10 @@ export function UsersTable({ users: initialUsers, roles }: UsersTableProps) {
     
     setSheetOpen(false);
     setSelectedUser(null);
+  }
+
+  const handleToggleActivateUser = (userId: string) => {
+    setUsers(users.map(u => u.id === userId ? { ...u, status: u.status === 'Active' ? 'Inactive' : 'Active' } : u));
   }
 
   return (
@@ -145,10 +150,12 @@ export function UsersTable({ users: initialUsers, roles }: UsersTableProps) {
                     <DropdownMenuContent>
                       <DropdownMenuLabel>Actions</DropdownMenuLabel>
                       <DropdownMenuItem onSelect={() => handleEditUser(user)}>Edit</DropdownMenuItem>
-                      <DropdownMenuItem>View Details</DropdownMenuItem>
+                      <DropdownMenuItem asChild>
+                        <Link href={`/users/${user.id}`}>View Details</Link>
+                      </DropdownMenuItem>
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem className="text-destructive focus:text-destructive focus:bg-destructive/10">
-                        Deactivate
+                      <DropdownMenuItem onClick={() => handleToggleActivateUser(user.id)}>
+                        {user.status === 'Active' ? 'Deactivate' : 'Activate'}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>

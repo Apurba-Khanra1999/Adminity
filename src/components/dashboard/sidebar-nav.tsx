@@ -20,6 +20,7 @@ import {
   Atom,
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const navItems = [
   { href: '/', icon: LayoutDashboard, label: 'Dashboard' },
@@ -27,6 +28,8 @@ const navItems = [
   { href: '/roles', icon: Shield, label: 'Roles' },
   { href: '/audit-log', icon: FileClock, label: 'Audit Log' },
 ];
+
+const adminUserAvatar = PlaceHolderImages.find(img => img.id === 'avatar-1');
 
 export function DashboardSidebar() {
   const pathname = usePathname();
@@ -47,7 +50,6 @@ export function DashboardSidebar() {
             <SidebarMenuItem key={item.href}>
               <SidebarMenuButton
                 asChild
-                // A simple way to check for active path. Also checks for root path.
                 isActive={pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href))}
                 tooltip={item.label}
               >
@@ -71,7 +73,7 @@ export function DashboardSidebar() {
           <SidebarMenuItem>
              <div className="flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm">
                 <Avatar className="h-8 w-8">
-                    <AvatarImage src="https://picsum.photos/seed/9/40/40" alt="Admin User" />
+                    <AvatarImage src={adminUserAvatar?.imageUrl} alt="Admin User" />
                     <AvatarFallback>AU</AvatarFallback>
                 </Avatar>
                 <div className="flex flex-col truncate">
