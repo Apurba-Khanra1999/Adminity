@@ -65,9 +65,11 @@ export function DashboardSidebar() {
       <SidebarFooter className="p-2">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Settings">
-              <Settings />
-              <span>Settings</span>
+            <SidebarMenuButton asChild isActive={pathname.startsWith('/settings')} tooltip="Settings">
+              <a href="/settings">
+                <Settings />
+                <span>Settings</span>
+              </a>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
