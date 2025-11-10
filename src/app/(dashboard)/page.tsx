@@ -1,6 +1,7 @@
 import { StatCards } from '@/components/dashboard/stat-cards';
 import { OverviewChart } from '@/components/dashboard/overview-chart';
 import { RecentActivity } from '@/components/dashboard/recent-activity';
+import { RoleDistributionChart } from '@/components/dashboard/role-distribution-chart';
 
 export default function DashboardPage() {
   return (
@@ -16,14 +17,15 @@ export default function DashboardPage() {
 
       <StatCards />
 
-      <div className="grid gap-8 lg:grid-cols-2 xl:grid-cols-3">
-        <div className="xl:col-span-2">
+      <div className="grid gap-8 lg:grid-cols-5">
+        <div className="lg:col-span-3">
           <OverviewChart />
         </div>
-        <div>
-          <RecentActivity />
+        <div className="lg:col-span-2">
+          <RoleDistributionChart />
         </div>
       </div>
+      <RecentActivity />
     </div>
   );
 }

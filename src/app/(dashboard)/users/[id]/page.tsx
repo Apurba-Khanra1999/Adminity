@@ -65,14 +65,14 @@ export default function UserDetailsPage({ params }: { params: { id: string } }) 
                         </div>
                         <div>
                             <p className="font-medium">Member Since</p>
-                            <p className="text-muted-foreground">{format(new Date(user.createdAt), 'dd/MM/yyyy')}</p>
+                            <p className="text-muted-foreground">{format(new Date(user.createdAt), 'dd MMMM, yyyy')}</p>
                         </div>
                     </div>
                 </CardContent>
             </Card>
         </div>
         <div className="lg:col-span-2">
-           <RecentActivity logs={userLogs} title="User Activity" description={`Recent actions performed by ${user.name}.`}/>
+           <RecentActivity logs={userLogs} title="User Activity" description={`Recent actions performed by ${user.name}.`} showViewAll={false}/>
         </div>
       </div>
     </div>
