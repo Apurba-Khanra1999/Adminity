@@ -60,6 +60,21 @@ export function UsersTable({ users: initialUsers, roles }: UsersTableProps) {
   const [isSheetOpen, setSheetOpen] = React.useState(false);
   const [selectedUser, setSelectedUser] = React.useState<User | null>(null);
 
+  const [searchTerm, setSearchTerm] = React.useState('');
+  const [roleFilter, setRoleFilter] = React.useState('all');
+  const [statusFilter, setStatusFilter] = React.useState<Status | 'all'>('all');
+
+  const filteredUsers = React.useMemo(() => {
+    return users.filter(user => {
+      const searchMatch = searchTerm === '' || 
+                          user.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                          user.email.toLowerCase().includes(searchTerm.toLowerCase());
+      const roleMatch = roleFilter === 'all' || user.role === roleFilter;
+      const statusMatch = statusFilter === 'all' || user.status === statusFilter;
+      return searchMatch && roleMatch && statusMatch;
+    });
+  }, [users, searchTerm, roleFilter, statusFilter]);
+
   const handleAddUser = () => {
     setSelectedUser(null);
     setSheetOpen(true);
@@ -103,10 +118,40 @@ export function UsersTable({ users: initialUsers, roles }: UsersTableProps) {
         title="Users"
         description={`Manage all ${users.length} user accounts in the system.`}
       >
-        <Button onClick={handleAddUser}>
-          <PlusCircle className="mr-2 h-4 w-4" />
-          Add User
-        </Button>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <Input 
+                placeholder="Search users..." 
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full sm:w-auto"
+            />
+            <Select value={roleFilter} onValueChange={setRoleFilter}>
+                <SelectTrigger className="w-full sm:w-[180px]">
+                    <SelectValue placeholder="Filter by role" />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value="all">All Roles</SelectItem>
+                    {roles.map(role => (
+                        <SelectItem key={role.id} value={role.name}>{role.name}</SelectItem>
+                    ))}
+                </SelectContent>
+            </Select>
+            <Select value={statusFilter} onValueChange={(value) => setStatusFilter(value as Status | 'all')}>
+                <SelectTrigger className="w-full sm:w-[180px]">
+                    <SelectValue placeholder="Filter by status" />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value="all">All Statuses</SelectItem>
+                    <SelectItem value="Active">Active</SelectItem>
+                    <SelectItem value="Inactive">Inactive</SelectItem>
+                    <SelectItem value="Pending">Pending</SelectItem>
+                </SelectContent>
+            </Select>
+            <Button onClick={handleAddUser} className="w-full sm:w-auto">
+              <PlusCircle className="mr-2 h-4 w-4" />
+              Add User
+            </Button>
+        </div>
       </PageHeader>
       <div className="overflow-hidden rounded-lg border shadow-sm">
         <Table>
@@ -121,7 +166,7 @@ export function UsersTable({ users: initialUsers, roles }: UsersTableProps) {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {users.map((user) => (
+            {filteredUsers.length > 0 ? filteredUsers.map((user) => (
               <TableRow key={user.id}>
                 <TableCell className="font-medium">
                   <div className="flex items-center gap-3">
@@ -179,7 +224,13 @@ export function UsersTable({ users: initialUsers, roles }: UsersTableProps) {
                   </DropdownMenu>
                 </TableCell>
               </TableRow>
-            ))}
+            )) : (
+              <TableRow>
+                <TableCell colSpan={6} className="h-24 text-center">
+                  No users found.
+                </TableCell>
+              </TableRow>
+            )}
           </TableBody>
         </Table>
       </div>
